@@ -1,7 +1,7 @@
 url: https://pos.duzenpos.com/api/status/s/pos
 status: down
-code: 401
-responseTime: 543
-lastUpdated: 2026-12-22T19:20:19.219Z
+code: 404
+responseTime: 764
+lastUpdated: 2026-12-22T23:24:46.587Z
 startTime: 2026-12-22T19:20:04.518Z
 generator: Upptime <https://github.com/upptime/upptime>
