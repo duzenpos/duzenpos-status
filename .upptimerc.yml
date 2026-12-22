@@ -1,31 +1,69 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+owner: duzenpos
+repo: duzenpos-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Kasa (POS)
+    slug: pos
+    url: https://pos.duzenpos.com/api/status/s/pos
+    headers: ["x-status-key: $STATUS_KEY"]
+    __dangerous__body_degraded: degraded
+    maxResponseTime: 8000
+  - name: Patron uygulaması
+    slug: patron
+    url: https://patron.duzenpos.com/api/status/s/patron
+    headers: ["x-status-key: $STATUS_KEY"]
+    __dangerous__body_degraded: degraded
+    maxResponseTime: 8000
+  - name: Personel ve kurye
+    slug: personel
+    url: https://duzenpos.com/api/status/s/personel
+    headers: ["x-status-key: $STATUS_KEY"]
+    __dangerous__body_degraded: degraded
+    maxResponseTime: 8000
+  - name: QR menü ve online sipariş
+    slug: menu
+    url: https://duzenpos.com/api/status/s/menu
+    headers: ["x-status-key: $STATUS_KEY"]
+    __dangerous__body_degraded: degraded
+    maxResponseTime: 8000
+  - name: Trendyol Go
+    slug: trendyol
+    url: https://duzenpos.com/api/status/s/trendyol
+    headers: ["x-status-key: $STATUS_KEY"]
+    __dangerous__body_degraded: degraded
+  - name: Yemeksepeti
+    slug: yemeksepeti
+    url: https://duzenpos.com/api/status/s/yemeksepeti
+    headers: ["x-status-key: $STATUS_KEY"]
+    __dangerous__body_degraded: degraded
+  - name: e-Fatura / e-Arşiv (MySoft)
+    slug: mysoft
+    url: https://duzenpos.com/api/status/s/mysoft
+    headers: ["x-status-key: $STATUS_KEY"]
+    __dangerous__body_degraded: degraded
+  - name: Yazarkasa · Inpos
+    slug: inpos
+    url: https://duzenpos.com/api/status/s/inpos
+    headers: ["x-status-key: $STATUS_KEY"]
+    __dangerous__body_degraded: degraded
+  - name: Yazarkasa · Hugin
+    slug: hugin
+    url: https://duzenpos.com/api/status/s/hugin
+    headers: ["x-status-key: $STATUS_KEY"]
+    __dangerous__body_degraded: degraded
+  - name: Online ödeme (PayTR)
+    slug: paytr
+    url: https://duzenpos.com/api/status/s/paytr
+    headers: ["x-status-key: $STATUS_KEY"]
+    __dangerous__body_degraded: degraded
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
-  navbar:
-    - title: Status
-      href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+  cname: status.duzenpos.com
+  name: DüzenPOS Sistem Durumu
+  introTitle: DüzenPOS Sistem Durumu
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+assignees: []
+i18n:
+  up: Çalışıyor
+  down: Erişilemiyor
+  degraded: Yavaş
