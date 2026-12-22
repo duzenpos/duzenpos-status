@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DüzenPOS · Sistem durumu</title>
+<meta name="description" content="DüzenPOS hizmetlerinin anlık durumu, olaylar ve planlı bakımlar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 227 217'%3E%3Cpath fill='%230047FF' d='M0 5A5 5 0 0 1 5 0H118.5A108.5 108.5 0 0 1 118.5 217H75A5 5 0 0 1 70 212V170A5 5 0 0 1 75 165H118.5A56.5 56.5 0 0 0 118.5 52H5A5 5 0 0 1 0 47ZM0 80A5 5 0 0 1 5 75H109.5A25.5 25.5 0 0 1 109.5 126H47V212A5 5 0 0 1 42 217H5A5 5 0 0 1 0 212Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F4F6FA;font-family:Inter,system-ui,sans-serif;color:#0B1220}
+.frame{max-width:760px;margin:0 auto;background:#fff;min-height:100vh}
+@media(min-width:800px){body{padding:28px 0}.frame{min-height:0;border-radius:16px;box-shadow:0 12px 40px rgba(11,18,32,.10);overflow:hidden}}
+.top{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #E5EAF1;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px}.brand b{font-size:18px;font-weight:800}.tt{color:#64748B;font-weight:600;font-size:13px;border-left:1px solid #D5DCE6;padding-left:10px}
+nav{display:flex;gap:4px;margin-left:auto}nav a{padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;color:#64748B;text-decoration:none;cursor:pointer}nav a.on{background:#EEF2F7;color:#0B1220}
+.back{color:#0047FF;font-weight:600;font-size:13px;text-decoration:none}
+main{padding:20px 20px 8px}.g{flex:1}
+.hero{display:flex;align-items:center;gap:12px;background:#F4F6FA;border-radius:16px;padding:20px;margin-bottom:18px}.hero svg{width:30px;height:30px;flex:none}.hero h1{margin:0;font-size:22px;letter-spacing:-.3px}.hero p{margin:4px 0 0;color:#475569;font-size:14px}
+.hero.warn{background:#FFFBEB;border:1.5px solid #FCD34D;align-items:flex-start}.hero.down{background:#FEF2F2;border:1.5px solid #FCA5A5;align-items:flex-start}
+.grp{border:1px solid #E5EAF1;border-radius:14px;margin-bottom:10px;overflow:hidden}
+.gh{display:flex;align-items:center;gap:10px;padding:13px 16px;background:#F8FAFC;font-weight:600;font-size:14.5px;cursor:pointer;user-select:none}
+.grp.open .gh{background:#fff;border-bottom:1px solid #EEF2F7}.grp .gb{display:none;padding:4px 16px}.grp.open .gb{display:block}.grp.open .chev{transform:rotate(180deg)}
+.pill{display:flex;align-items:center;gap:6px;background:#F1F5F9;border-radius:999px;padding:4px 11px 4px 5px;font-size:13px;font-weight:600}.pill svg{width:18px;height:18px}
+.sv{padding:12px 0 10px;border-bottom:1px solid #EEF2F7}.sv:last-child{border-bottom:0}
+.svh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.svh svg{width:18px;height:18px;flex:none}.svh b{font-size:15px;font-weight:600}.svh small{color:#94A3B8;font-size:12.5px}
+.up{font-size:13.5px;font-weight:600;white-space:nowrap}.up.ok{color:#15803D}.up.warn{color:#B45309}.up.down{color:#B91C1C}
+.bars{display:flex;gap:1.5px}.bars i{flex:1;height:30px;border-radius:2px;background:#3BA867}.bars i.y{background:#F59E0B}.bars i.r{background:#DC2626}.bars i.n{background:#E2E8F0}
+@media(max-width:560px){.bars i:nth-child(-n+45){display:none}.svh small{display:none}.d90{display:none}}@media(min-width:561px){.d45{display:none}}
+.bl{display:flex;justify-content:space-between;color:#94A3B8;font-size:11.5px;margin-top:4px}
+.nt{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.45}.nt.warn{background:#FFFBEB;color:#78350F;border:1px solid #FDE68A}.nt.down{background:#FEF2F2;color:#7F1D1D;border:1px solid #FECACA}
+.auto{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;background:rgba(0,0,0,.07);border-radius:6px;padding:2px 6px;margin-right:6px}
+.ohead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap}.ohead h2{margin:0;font-size:20px}
+.flt{display:flex;gap:5px;flex-wrap:wrap}.flt a{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:#F1F5F9;color:#475569;cursor:pointer}.flt a.on{background:#0B1220;color:#fff}
+.post{border:1px solid #E5EAF1;border-radius:14px;padding:14px 16px;margin-bottom:10px}.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pd{color:#64748B;font-size:12.5px}
+.tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px}.tag.m{background:#E0EAFF;color:#0039CC}.tag.i{background:#DCFCE7;color:#15803D}.tag.r{background:#FEE2E2;color:#B91C1C}.tag.y{background:#FEF3C7;color:#92400E}
+.post h3{margin:8px 0 4px;font-size:15.5px}.post p{margin:0;color:#475569;font-size:13.5px;line-height:1.5;white-space:pre-wrap}
+.empty{color:#64748B;font-size:14px;padding:18px;text-align:center;border:1px dashed #D5DCE6;border-radius:14px}
+footer{text-align:center;color:#64748B;font-size:12px;padding:14px 20px 20px}footer a{color:#0B1220;font-weight:600}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="top">
+    <div class="brand"><svg width="27" height="26" viewBox="0 0 227 217"><path fill="#0047FF" d="M0 5A5 5 0 0 1 5 0H118.5A108.5 108.5 0 0 1 118.5 217H75A5 5 0 0 1 70 212V170A5 5 0 0 1 75 165H118.5A56.5 56.5 0 0 0 118.5 52H5A5 5 0 0 1 0 47ZM0 80A5 5 0 0 1 5 75H109.5A25.5 25.5 0 0 1 109.5 126H47V212A5 5 0 0 1 42 217H5A5 5 0 0 1 0 212Z"/></svg><b>DüzenPOS</b><span class="tt">Sistem durumu</span></div>
+    <nav><a href="#" data-t="s" class="on">Durum</a><a href="#olaylar" data-t="o">Olaylar</a></nav>
+    <a class="back" href="https://duzenpos.com">duzenpos.com ↗</a>
+  </header>
+  <main id="m"><div class="empty">Yükleniyor…</div></main>
+  <footer>Sorun mu yaşıyorsunuz? <a href="mailto:destek@duzenpos.com">destek@duzenpos.com</a> · Bu sayfa DüzenPOS sunucularından bağımsız çalışır.</footer>
+</div>
+<script>
+// ---- ayar: GitHub reposu (KURULUM.md 3. adım) ve izlemenin başladığı gün (öncesi gri görünür)
+var REPO = 'duzenpos/duzenpos-status';
+var BASLANGIC = '2026-12-23';
+
+var RAW = 'https://raw.githubusercontent.com/' + REPO + '/HEAD/';
+var GROUPS = [
+  ['Kasa ve uygulamalar', ['pos', 'patron', 'personel']],
+  ['Menü ve sipariş', ['menu']],
+  ['Bağlantılar (dış hizmetler)', ['trendyol', 'yemeksepeti', 'mysoft', 'inpos', 'hugin', 'paytr']]
+];
+var INFO = { pos: 'Masalar, adisyon, ödeme', patron: 'Ciro ve raporlar', personel: 'Giriş-çıkış, paket takibi', menu: 'QR menü, online sipariş, marka siteleri',
+  trendyol: 'Siparişlerin kasaya düşmesi', yemeksepeti: 'Siparişlerin kasaya düşmesi', mysoft: 'Fatura kesme ve gönderme', inpos: 'Ödemenin yazarkasaya gitmesi', hugin: 'Ödemenin yazarkasaya gitmesi', paytr: 'Online siparişte kartla ödeme' };
+var EXT = ['trendyol', 'yemeksepeti', 'mysoft', 'inpos', 'hugin', 'paytr'];
+// dış hizmet sorununda otomatik not (kimse yazmadan çıkar)
+var AUTO = {
+  trendyol: ['Trendyol Go kendi servislerinde sorun yaşıyor.', 'Siparişler kasaya gecikmeli düşebilir; Trendyol Go satıcı panelinden de kontrol edin. DüzenPOS normal çalışıyor.'],
+  yemeksepeti: ['Yemeksepeti servislerinde sorun var.', 'Siparişler kasaya gecikmeli düşebilir; Yemeksepeti panelinden de kontrol edin. DüzenPOS normal çalışıyor.'],
+  mysoft: ['MySoft entegrasyon servislerine şu an ulaşılamıyor.', 'e-Fatura ve e-Arşiv işlemleri şu an yapılamıyor; bağlantı gelince yeniden deneyebilirsiniz. DüzenPOS normal çalışıyor.'],
+  inpos: ['Inpos servislerinde sorun var.', 'Yazarkasaya gönderimde gecikme olabilir. Kasa ve adisyonlar normal çalışıyor.'],
+  hugin: ['Hugin servislerinde sorun var.', 'Yazarkasaya gönderimde gecikme olabilir. Kasa ve adisyonlar normal çalışıyor.'],
+  paytr: ['PayTR ödeme servislerinde sorun var.', 'Online siparişte kartla ödeme şu an alınamayabilir; kapıda ödeme çalışır.']
+};
+var KIND = { incident: 'Olay', external: 'Olay · dış kaynaklı', improvement: 'İyileştirme', maintenance: 'Planlı bakım' };
+var IC = {
+  ok: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  warn: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F59E0B"/><path d="M12 6.5v7M12 17h.01" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  down: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#DC2626"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'
+};
+var CHEV = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+var S = {}, POSTS = [], TAB = location.hash === '#olaylar' ? 'o' : 's', FLT = '';
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function st(x) { return !x ? 'ok' : x.status === 'down' ? 'down' : x.status === 'degraded' ? 'warn' : 'ok'; }
+function worst(a) { return a.indexOf('down') >= 0 ? 'down' : a.indexOf('warn') >= 0 ? 'warn' : 'ok'; }
+function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function trDate(s) { var p = String(s).split('-'); return p.length === 3 ? (+p[2]) + ' ' + AY[+p[1] - 1] + ' ' + p[0] : s; }
+function bars(x) {
+  var h = '', now = new Date(), dm = (x && x.dailyMinutesDown) || {};
+  for (var i = 89; i >= 0; i--) {
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i), k = ymd(d), m = dm[k] || 0;
+    var c = k < BASLANGIC ? 'n' : m >= 30 ? 'r' : m > 0 ? 'y' : '';
+    h += '<i class="' + c + '" title="' + esc(trDate(k)) + (c === 'n' ? ' · izleme yoktu' : m ? ' · ' + m + ' dk kesinti' : ' · sorun yok') + '"></i>';
+  }
+  return '<div class="bars">' + h + '</div><div class="bl"><span><b class="d90" style="font-weight:400">90</b><b class="d45" style="font-weight:400">45</b> gün önce</span><span>Bugün</span></div>';
+}
+function svc(slug) {
+  var x = S[slug]; if (!x) return '';
+  var s = st(x), up = String(x.uptime || '100%').replace('.', ',');
+  var note = s !== 'ok' && AUTO[slug] ? '<div class="nt ' + s + '"><span class="auto">Otomatik bildirim</span><b>' + AUTO[slug][0] + '</b> ' + AUTO[slug][1] + '</div>' : '';
+  return '<div class="sv"><div class="svh">' + IC[s] + '<b>' + esc(x.name) + '</b><small>' + esc(INFO[slug] || '') + '</small><span class="g"></span><span class="up ' + s + '">' +
+    (s === 'ok' ? '%' + esc(up.replace('%', '')) + ' çalışma' : s === 'warn' ? 'Gecikme var' : 'Ulaşılamıyor') + '</span></div>' + bars(x) + note + '</div>';
+}
+function render() {
+  var m = document.getElementById('m');
+  [].forEach.call(document.querySelectorAll('nav a'), function (a) { a.className = a.getAttribute('data-t') === TAB ? 'on' : ''; });
+  if (TAB === 'o') return renderPosts(m);
+  var gs = GROUPS.map(function (g) { return worst(g[1].map(function (k) { return st(S[k]); })); });
+  var core = worst([gs[0], gs[1]]), ext = gs[2];
+  var badExt = EXT.filter(function (k) { return st(S[k]) !== 'ok'; }).map(function (k) { return S[k].name; });
+  var open = POSTS.filter(function (p) { return (p.kind === 'incident' || p.kind === 'external') && !p.resolved; });
+  var hero;
+  if (core !== 'ok') hero = '<div class="hero ' + core + '">' + IC[core] + '<div><h1>' + (core === 'down' ? 'DüzenPOS\'ta kesinti var' : 'DüzenPOS\'ta yavaşlık var') + '</h1><p>Sorun bizden kaynaklı, ilgileniyoruz. Gelişmeleri bu sayfada paylaşacağız.</p></div></div>';
+  else if (ext !== 'ok') hero = '<div class="hero warn">' + IC.warn + '<div><h1>' + (badExt.length > 1 ? badExt.length + ' dış hizmette sorun var' : badExt[0] + ' hizmetinde sorun var') + '</h1><p>Kasa ve diğer DüzenPOS hizmetleri çalışıyor. Sorun ' + esc(badExt.join(' ve ')) + ' kaynaklı.</p></div></div>';
+  else hero = '<div class="hero">' + IC.ok + '<h1>Tüm hizmetler çalışıyor</h1></div>';
+  var ann = open.map(function (p) { return post(p); }).join('');
+  m.innerHTML = hero + ann + GROUPS.map(function (g, i) {
+    var s = gs[i];
+    return '<div class="grp' + (s !== 'ok' ? ' open' : '') + '"><div class="gh"><span>' + g[0] + '</span><span class="g"></span><span class="pill">' + IC[s] + (s === 'ok' ? 'Çalışıyor' : s === 'warn' ? 'Gecikme' : 'Kesinti') + '</span>' + CHEV + '</div><div class="gb">' + g[1].map(svc).join('') + '</div></div>';
+  }).join('') + '<p class="pd" style="text-align:center;margin:12px 0 0">Hizmetler 5 dakikada bir, DüzenPOS dışındaki sunuculardan kontrol edilir.</p>';
+  [].forEach.call(m.querySelectorAll('.gh'), function (h) { h.onclick = function () { h.parentNode.classList.toggle('open'); }; });
+}
+function post(p) {
+  var cls = p.kind === 'maintenance' ? 'm' : p.kind === 'improvement' ? 'i' : p.kind === 'external' ? 'y' : 'r';
+  var tag = KIND[p.kind] || 'Duyuru';
+  if (p.kind === 'incident' || p.kind === 'external') tag = (p.kind === 'external' ? 'Olay · dış kaynaklı' : 'Olay') + (p.resolved ? ' · çözüldü' : ' · devam ediyor');
+  return '<article class="post"><div class="ph"><span class="tag ' + cls + '">' + esc(tag) + '</span><span class="pd">' + esc(trDate(p.date)) + (p.time ? ' · ' + esc(p.time) : '') + '</span></div><h3>' + esc(p.title) + '</h3>' + (p.body ? '<p>' + esc(p.body) + '</p>' : '') + '</article>';
+}
+function renderPosts(m) {
+  var F = [['', 'Tümü'], ['olay', 'Olay'], ['improvement', 'İyileştirme'], ['maintenance', 'Bakım']];
+  var l = POSTS.filter(function (p) { return !FLT || (FLT === 'olay' ? (p.kind === 'incident' || p.kind === 'external') : p.kind === FLT); });
+  m.innerHTML = '<div class="ohead"><h2>Olaylar ve güncellemeler</h2><div class="flt">' + F.map(function (f) { return '<a data-f="' + f[0] + '" class="' + (FLT === f[0] ? 'on' : '') + '">' + f[1] + '</a>'; }).join('') + '</div></div>' +
+    (l.length ? l.map(post).join('') : '<div class="empty">Kayıt yok.</div>');
+  [].forEach.call(m.querySelectorAll('.flt a'), function (a) { a.onclick = function () { FLT = a.getAttribute('data-f'); render(); }; });
+}
+[].forEach.call(document.querySelectorAll('nav a'), function (a) { a.onclick = function (e) { e.preventDefault(); TAB = a.getAttribute('data-t'); history.replaceState(null, '', TAB === 'o' ? '#olaylar' : location.pathname); render(); }; });
+function load() {
+  var t = '?t=' + Math.floor(Date.now() / 60000);
+  Promise.all([
+    fetch(RAW + 'history/summary.json' + t).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+    fetch(RAW + 'olaylar.json' + t).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+  ]).then(function (a) {
+    S = {}; (a[0] || []).forEach(function (x) { S[x.slug] = x; });
+    POSTS = Array.isArray(a[1]) ? a[1] : [];
+    POSTS.sort(function (x, y) { return String(y.date).localeCompare(String(x.date)) || String(y.at || '').localeCompare(String(x.at || '')); });
+    render();
+  });
+}
+load(); setInterval(load, 120000);
+</script>
+</body>
+</html>
