@@ -1,7 +1,7 @@
 url: https://duzenpos.com/api/status/s/hugin
-status: down
-code: 404
-responseTime: 751
-lastUpdated: 2026-12-22T23:26:40.493Z
+status: up
+code: 200
+responseTime: 633
+lastUpdated: 2026-12-23T01:23:15.323Z
 startTime: 2026-12-22T19:22:09.305Z
 generator: Upptime <https://github.com/upptime/upptime>
